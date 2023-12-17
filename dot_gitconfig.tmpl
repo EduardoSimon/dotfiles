@@ -1,6 +1,8 @@
-[user]
-	email = edusimonpicon@gmail.com
-	name = {{ .chezmoi.username }}
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work
+
+[includeIf "gitdir:~/personal/"]
+	path = ~/.gitconfig-personal
 
 [fetch]
 	prune = true
