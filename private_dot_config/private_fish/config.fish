@@ -38,6 +38,8 @@ alias dive="docker run --rm -it -e CI=true -v /var/run/docker.sock:/var/run/dock
 alias dive_panel="docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock wagoodman/dive:latest"
 
 
+# Allow relative cd
+set -gx CDPATH $CDPATH . ~ $HOME/work $HOME/personal
 
 # Set environment variables
 set -Ux DOTFILES_PATH "$HOME"
