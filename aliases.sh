@@ -40,6 +40,8 @@ alias audit_trivy="docker run --rm -v /var/run/docker.sock:/var/run/docker.sock 
 alias dive="docker run --rm -it -e CI=true -v /var/run/docker.sock:/var/run/docker.sock wagoodman/dive:latest "
 alias dive_panel="docker run --rm -it -v /var/run/docker.sock:/var/run/docker.sock wagoodman/dive:latest "
 
-# aliases for recent direct dir stack access in zsh
-alias d='dirs -v'
-for index ({1..9}) alias "$index"="cd +${index}"; unset index
+
+# Quick tmux session management
+alias tl='tmux ls'
+alias ta='tmux attach -t'
+alias tk='tmux kill-session -t'
