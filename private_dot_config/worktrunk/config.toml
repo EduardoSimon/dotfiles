@@ -1,8 +1,2 @@
-[[pre-start]]
+[post-create]
 copy = "wt step copy-ignored"
-
-[[pre-start]]
-
-[[pre-start]]
-
-[[pre-start]]
