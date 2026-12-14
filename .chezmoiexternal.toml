@@ -43,3 +43,11 @@
     type = "file"
     url = "https://raw.githubusercontent.com/rupa/z/master/z.sh"
     refreshPeriod = "168h"
+# ble.sh line editor for bash (fish-like autosuggestions and highlighting).
+# Pinned nightly build. To upgrade, change the URL and the checksum.
+[".local/share/blesh"]
+    type = "archive"
+    url = "https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly-20260908%2Bd81fd54.tar.xz"
+    checksum.sha256 = "7a2445f138e7f099dd5dee749391a8b045646d1b8a605975885be5b34b6b5f7e"
+    exact = true
+    stripComponents = 1
