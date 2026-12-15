@@ -2,10 +2,8 @@
 compile = false
 
 [tools]
-bun = "latest"
 go = "latest"
-java = "latest"
-node = "lts"
-python = "latest"
-ruby = "latest"
+"npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"
+prek = "latest"
 uv = "latest"
