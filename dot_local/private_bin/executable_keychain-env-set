@@ -1,0 +1,38 @@
+#!/bin/bash
+# Stores a shell environment token in the macOS Keychain.
+# Usage: keychain-env-set NAME        (prompts for the value without echo)
+#        printf %s "$VALUE" | keychain-env-set NAME
+# The value goes to `security` on stdin, never on the command line, so `ps` cannot see it.
+set -euo pipefail
+
+name=${1-}
+if [[ ! $name =~ ^[A-Z_][A-Z0-9_]*$ ]]; then
+  echo "usage: keychain-env-set NAME" >&2
+  exit 2
+fi
+
+if [[ -t 0 ]]; then
+  read -rsp "Value for $name: " value
+  echo >&2
+else
+  IFS= read -r value || true
+fi
+
+if [[ -z $value ]]; then
+  echo "ERROR: empty value for $name" >&2
+  exit 1
+fi
+# `security -i` parses quotes and backslashes. API tokens do not contain them.
+if [[ $value == *[\"\\[:space:]]* ]]; then
+  echo "ERROR: value for $name contains quotes, backslashes or spaces; not supported" >&2
+  exit 1
+fi
+
+printf 'add-generic-password -U -a "%s" -s "shell-env/%s" -l "shell-env %s" -w "%s"\n' \
+  "$USER" "$name" "$name" "$value" | security -i >/dev/null
+
+if ! security find-generic-password -a "$USER" -s "shell-env/$name" >/dev/null 2>&1; then
+  echo "ERROR: could not store $name in the Keychain" >&2
+  exit 1
+fi
+echo "Stored $name in the Keychain (service shell-env/$name)" >&2
