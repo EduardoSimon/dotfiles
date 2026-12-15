@@ -1,0 +1,3 @@
+# Login shells (Ghostty, tmux, ssh) read this file and not ~/.bashrc.
+# Keep all configuration in ~/.bashrc.
+[[ -f ~/.bashrc ]] && . ~/.bashrc
