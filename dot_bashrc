@@ -1,0 +1,96 @@
+# ~/.bashrc - managed by chezmoi. Ported from ~/.config/fish/config.fish.
+# Interactive shells get ble.sh, prompt and plugins.
+# Non-interactive shells (scripts, Claude Code) get only PATH, env, secrets and functions.
+
+[[ $- == *i* ]] && __interactive=1 || __interactive=
+
+# ble.sh (fish-like autosuggestions and highlighting) loads first and attaches at the end.
+if [[ $__interactive && -f ~/.local/share/blesh/ble.sh ]]; then
+  source ~/.local/share/blesh/ble.sh --attach=none
+fi
+
+# ---------------------------------------------------------------- PATH
+__path_prepend() { [[ -d $1 && ":$PATH:" != *":$1:"* ]] && PATH="$1:$PATH"; return 0; }
+
+[[ -x /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv bash)"
+
+export GOPATH="$HOME/.go"
+for __p in /usr/local/sbin /usr/local/bin "$HOME/.deno/bin" "$HOME/.npm-global/bin" \
+  "$HOME/.cargo/bin" "$HOME/gems/bin" "$GOPATH/bin" "$HOME/.jenv/bin" \
+  /opt/homebrew/opt/fzf/bin "$HOME/.local/bin"; do
+  __path_prepend "$__p"
+done
+unset __p
+
+# mise: hooks in interactive shells, shims in non-interactive shells.
+if command -v mise >/dev/null 2>&1; then
+  if [[ $__interactive ]]; then
+    eval "$(mise activate bash)"
+  else
+    eval "$(mise activate bash --shims)"
+  fi
+fi
+
+# ---------------------------------------------------------------- Environment
+export DOTFILES_PATH="$HOME"
+export GEM_HOME="$HOME/gems"
+export EDITOR=nvim VISUAL=nvim
+
+# Relative cd from these folders. Not exported, so scripts that use cd do not change.
+CDPATH=".:$HOME:$HOME/work:$HOME/personal"
+export -n CDPATH # an inherited export (e.g. from fish) would affect scripts
+
+export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -n 10'"
+export FZF_DEFAULT_OPTS="
+  --color=pointer:#ebdbb2,bg+:#3c3836,fg:#ebdbb2,fg+:#fbf1c7,hl:#8ec07c,info:#928374,header:#fb4934
+  --reverse
+"
+
+# z (rupa/z) reuses the data file of the fish z plugin.
+export _Z_DATA="$HOME/.local/share/z/data"
+
+# ---------------------------------------------------------------- Secrets and functions
+# Tokens come from the macOS Keychain. No secret values live in dotfiles.
+[[ -f ~/.config/bash/secrets.bash ]] && . ~/.config/bash/secrets.bash
+[[ -f ~/.config/bash/functions.bash ]] && . ~/.config/bash/functions.bash
+[[ -f ~/.config/bash/aliases.bash ]] && . ~/.config/bash/aliases.bash
+# Work-only settings and functions (not in chezmoi).
+[[ -f ~/private_aliases.bash ]] && . ~/private_aliases.bash
+
+# Everything below is for interactive shells only.
+if [[ ! $__interactive ]]; then
+  unset __interactive
+  return 0 2>/dev/null || exit 0
+fi
+
+# ---------------------------------------------------------------- Interactive
+HISTSIZE=100000
+HISTFILESIZE=200000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend checkwinsize globstar autocd cdspell dirspell
+
+set -o emacs
+
+if [[ -r /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
+  . /opt/homebrew/etc/profile.d/bash_completion.sh
+fi
+
+# fzf: ble.sh has its own integration (see ~/.blerc). Plain bash uses fzf --bash.
+if [[ ! ${BLE_VERSION-} ]] && command -v fzf >/dev/null 2>&1; then
+  eval "$(fzf --bash)"
+fi
+
+[[ -f ~/z.sh ]] && . ~/z.sh
+[[ -f ~/.config/bash/git-abbr.bash ]] && . ~/.config/bash/git-abbr.bash
+
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook bash)"
+command -v wt >/dev/null 2>&1 && eval "$(command wt config shell init bash)"
+command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
+
+# Granted: assume must be sourced so it can export AWS credentials.
+alias assume='source /opt/homebrew/bin/assume'
+
+unset __interactive
+[[ ! ${BLE_VERSION-} ]] || ble-attach
