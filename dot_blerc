@@ -1,0 +1,12 @@
+# ble.sh settings - managed by chezmoi.
+
+# Share history between open shells, like fish.
+bleopt history_share=1
+
+# Show completion suggestions while typing.
+bleopt complete_auto_delay=100
+
+# fzf key bindings (Ctrl-T, Ctrl-R, Alt-C) and ** completion from the Homebrew fzf.
+_ble_contrib_fzf_base=/opt/homebrew/opt/fzf
+ble-import -d integration/fzf-completion
+ble-import -d integration/fzf-key-bindings
