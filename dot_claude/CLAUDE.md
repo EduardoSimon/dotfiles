@@ -8,6 +8,5 @@
 
 ## Reference files (read only when the task needs them)
 - Memory files: name each new file `<name>.md`, with the same slug as its `name:` field.
-- Setting a subagent `model`: `~/.claude/refs/subagents.md`
-- Shell, auth, 401 errors: `~/.claude/refs/shell-auth.md`
-- MR stacks: `~/.claude/refs/stacks.md`
+
+@~/.claude/CLAUDE.work.md
