@@ -5,5 +5,6 @@ compile = false
 go = "latest"
 "npm:typescript" = "latest"
 "npm:typescript-language-server" = "latest"
+"npm:@playwright/cli" = "latest"  # for the Claude Code playwright skill
 prek = "latest"
 uv = "latest"

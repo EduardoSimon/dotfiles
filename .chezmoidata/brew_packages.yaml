@@ -5,7 +5,6 @@ packages:
         trusted: true
       - name: 'haimgel/tools'
         trusted: true
-      - name: 'hashicorp/tap'
       - name: 'max-sixty/worktrunk'
         trusted: true
     brews:
@@ -43,7 +42,6 @@ packages:
       - 'htop'
       - 'httpie'
       - 'hurl'
-      - 'icu4c@76'
       - 'jenv'
       - 'jless'
       - 'jq'
@@ -66,7 +64,7 @@ packages:
       - 'terminal-notifier'
       - 'the_silver_searcher'
       - 'tig'
-      - 'tldr'
+      - 'tlrc'
       - 'tmux'
       - 'tree'
       - 'tree-sitter'
@@ -85,5 +83,4 @@ packages:
       - 'keycastr'
       - 'nordvpn'
       - 'rectangle'
-      - 'yippy'
       - 'zed'
